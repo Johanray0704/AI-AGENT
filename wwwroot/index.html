@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAP Technologies — AI Lead Research Agent</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">RAP</div>
+      <div>
+        <h1>RAP Technologies — AI Lead Research Agent</h1>
+        <p class="subtitle">Global Structural Detailing B2B Market Intelligence &bull; Pondicherry, India &rarr; Worldwide</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span id="apiStatusPill" class="pill pill-warn">API Key Not Set</span>
+      <button id="openSettingsBtn" class="btn btn-secondary">Settings &amp; API Key</button>
+      <button id="logoutBtn" class="btn btn-secondary hidden">Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- KPI Cards -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <span class="kpi-label">Total Verified Leads</span>
+        <strong id="kpiTotal" class="kpi-value">0</strong>
+      </div>
+      <div class="kpi-card kpi-high">
+        <span class="kpi-label">High-Priority (80–100)</span>
+        <strong id="kpiHigh" class="kpi-value">0</strong>
+      </div>
+      <div class="kpi-card kpi-good">
+        <span class="kpi-label">Good Potential (60–79)</span>
+        <strong id="kpiGood" class="kpi-value">0</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Decision-Makers Found</span>
+        <strong id="kpiDecisionMakers" class="kpi-value">0</strong>
+      </div>
+    </section>
+
+    <!-- 7 Operating Modes Command Console -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Operating Modes (Commands 1–7)</h2>
+        <span class="muted">Zero fabrication &bull; Evidence-backed scoring &bull; Duplicate-checked</span>
+      </div>
+
+      <div class="tabs" id="commandTabs">
+        <button class="tab active" data-tab="discover">1. Discover Leads</button>
+        <button class="tab" data-tab="deep">2. Deep Research</button>
+        <button class="tab" data-tab="qualify">3. Qualify Leads</button>
+        <button class="tab" data-tab="decision">4. Decision Makers</button>
+        <button class="tab" data-tab="outsourcing">5. Outsourcing Signals</button>
+        <button class="tab" data-tab="export">6. Export Leads</button>
+        <button class="tab" data-tab="report">7. Weekly Report</button>
+      </div>
+
+      <datalist id="countryOptions">
+        <option value="United States"></option>
+        <option value="India"></option>
+        <option value="Sweden"></option>
+        <option value="United Kingdom"></option>
+        <option value="Germany"></option>
+        <option value="Canada"></option>
+        <option value="Australia"></option>
+        <option value="United Arab Emirates"></option>
+        <option value="Singapore"></option>
+        <option value="France"></option>
+        <option value="Norway"></option>
+        <option value="Denmark"></option>
+        <option value="Finland"></option>
+        <option value="Saudi Arabia"></option>
+        <option value="Qatar"></option>
+        <option value="All Countries"></option>
+      </datalist>
+
+      <div class="tab-panels">
+        <!-- Command 1 -->
+        <div class="tab-panel active" id="panel-discover">
+          <div class="form-grid">
+            <label>
+              Target Country (pick or type any country)
+              <input id="discoverCountry" type="text" list="countryOptions" value="United States" placeholder="e.g. India, United States, Sweden" />
+            </label>
+            <label>
+              States / Regions / Cities (optional, blank = auto)
+              <input id="discoverStates" type="text" placeholder="e.g. Tamil Nadu, Maharashtra or Stockholm" />
+            </label>
+            <label>
+              ICP Category
+              <select id="discoverIcp">
+                <option value="All Priorities">All Priorities (1–4)</option>
+                <option value="Priority 1 - Structural Engineering Firms">Priority 1 – Structural Engineering Firms</option>
+                <option value="Priority 2 - Steel Fabrication Companies">Priority 2 – Steel Fabrication Companies</option>
+                <option value="Priority 3 - General Contractors">Priority 3 – General Contractors</option>
+                <option value="Priority 4 - Potential Outsourcing Partners">Priority 4 – Potential Outsourcing Partners</option>
+              </select>
+            </label>
+            <label>
+              Optional Research Focus / Keywords
+              <input id="discoverFocus" type="text" placeholder="e.g. steel fabricators, Tekla detailing, industrial plants" />
+            </label>
+          </div>
+          <div class="panel-actions">
+            <button id="runDiscoverBtn" class="btn btn-primary">Discover All Leads in Selected State / Region</button>
+          </div>
+        </div>
+
+        <!-- Command 2 -->
+        <div class="tab-panel" id="panel-deep">
+          <div class="form-grid">
+            <label>
+              Company Name
+              <input id="deepCompany" type="text" placeholder="e.g. Schuff Steel Company" />
+            </label>
+            <label>
+              Official Website (optional)
+              <input id="deepWebsite" type="text" placeholder="https://..." />
+            </label>
+            <label>
+              Country (optional)
+              <input id="deepCountry" type="text" list="countryOptions" placeholder="e.g. India, Sweden, United States" />
+            </label>
+            <label>
+              State / Region (optional)
+              <input id="deepState" type="text" placeholder="e.g. Tamil Nadu, Stockholm, Texas" />
+            </label>
+            <label>
+              Or Existing Lead ID
+              <input id="deepLeadId" type="text" placeholder="e.g. RAP-0001" />
+            </label>
+          </div>
+          <div class="panel-actions">
+            <button id="runDeepBtn" class="btn btn-primary">Run Command 2: Deep Research</button>
+          </div>
+        </div>
+
+        <!-- Command 3 -->
+        <div class="tab-panel" id="panel-qualify">
+          <div class="form-grid">
+            <label>
+              Specific Lead IDs (comma-separated, blank = qualify database)
+              <input id="qualifyIds" type="text" placeholder="e.g. RAP-0001, RAP-0002" />
+            </label>
+            <label class="checkbox-row">
+              <input id="qualifyOnlyLow" type="checkbox" />
+              Only qualify unscored or LOW-confidence leads
+            </label>
+          </div>
+          <div class="panel-actions">
+            <button id="runQualifyBtn" class="btn btn-primary">Run Command 3: Qualify Leads (100-pt Rubric)</button>
+          </div>
+        </div>
+
+        <!-- Command 4 -->
+        <div class="tab-panel" id="panel-decision">
+          <div class="form-grid">
+            <label>
+              Existing Lead ID (blank = fill missing in DB)
+              <input id="dmLeadId" type="text" placeholder="e.g. RAP-0001" />
+            </label>
+            <label>
+              Or Company Name
+              <input id="dmCompany" type="text" placeholder="Optional company name" />
+            </label>
+            <label>
+              Website (optional)
+              <input id="dmWebsite" type="text" placeholder="https://..." />
+            </label>
+          </div>
+          <div class="panel-actions">
+            <button id="runDmBtn" class="btn btn-primary">Run Command 4: Find Decision Makers</button>
+          </div>
+        </div>
+
+        <!-- Command 5 -->
+        <div class="tab-panel" id="panel-outsourcing">
+          <div class="form-grid">
+            <label>
+              Target Country
+              <input id="outCountry" type="text" list="countryOptions" value="United States" placeholder="e.g. India, Sweden, United States" />
+            </label>
+            <label>
+              Target States / Regions (optional)
+              <input id="outStates" type="text" placeholder="e.g. Maharashtra, Stockholm, Texas" />
+            </label>
+            <label>
+              Signal Focus
+              <input id="outSignal" type="text" placeholder="e.g. hiring structural steel detailers, Tekla/SDS2 backlog, plant expansion" />
+            </label>
+            <label>
+              Target Count (1–15; 3–5 best on Free tier)
+              <input id="outCount" type="number" min="1" max="15" value="3" />
+            </label>
+          </div>
+          <div class="panel-actions">
+            <button id="runOutBtn" class="btn btn-primary">Run Command 5: Find Outsourcing Opportunities</button>
+          </div>
+        </div>
+
+        <!-- Command 6 -->
+        <div class="tab-panel" id="panel-export">
+          <div class="form-grid">
+            <label>
+              Minimum Priority
+              <select id="exportPriority">
+                <option value="All">All Leads</option>
+                <option value="High">High-priority (80–100)</option>
+                <option value="Good">Good potential &amp; above (60+)</option>
+                <option value="Moderate">Moderate potential &amp; above (40+)</option>
+              </select>
+            </label>
+            <label>
+              Filter by Country
+              <input id="exportCountry" type="text" list="countryOptions" placeholder="All (or India, Sweden, United States)" />
+            </label>
+            <label>
+              Filter by State / Region
+              <input id="exportState" type="text" placeholder="All (or state/region name)" />
+            </label>
+          </div>
+          <div class="panel-actions">
+            <button id="downloadCsvBtn" class="btn btn-primary">Download Spreadsheet CSV (22 Columns)</button>
+            <button id="previewExportBtn" class="btn btn-secondary">Preview Markdown Table</button>
+          </div>
+        </div>
+
+        <!-- Command 7 -->
+        <div class="tab-panel" id="panel-report">
+          <div class="form-grid">
+            <label>
+              Lookback Window (Days)
+              <input id="reportDays" type="number" min="1" max="90" value="7" />
+            </label>
+          </div>
+          <div class="panel-actions">
+            <button id="runReportBtn" class="btn btn-primary">Run Command 7: Generate Weekly Market Report</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Execution Output / Trace -->
+      <div id="commandOutput" class="command-output hidden">
+        <div class="output-header">
+          <strong id="commandOutputTitle">Status</strong>
+          <div style="display:flex; gap:0.6rem; align-items:center;">
+            <button id="cancelJobBtn" class="btn btn-danger hidden">Cancel Run</button>
+            <button id="closeOutputBtn" class="btn-link">Hide</button>
+          </div>
+        </div>
+        <p id="commandSummary"></p>
+        <pre id="commandTrace" class="trace-box hidden"></pre>
+        <div id="commandMarkdownBox" class="markdown-box hidden"></div>
+      </div>
+    </section>
+
+    <!-- Lead Database -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Global Structural Detailing Lead Database</h2>
+        <div class="filters">
+          <input id="filterSearch" type="search" placeholder="Search company, ID, country, city, service..." />
+          <input id="filterCountry" type="text" list="countryOptions" placeholder="All Countries" style="width:160px;" />
+          <select id="filterPriority">
+            <option value="All">All Priorities</option>
+            <option value="High-priority">High-priority</option>
+            <option value="Good potential">Good potential</option>
+            <option value="Moderate potential">Moderate potential</option>
+            <option value="Low-priority">Low-priority</option>
+          </select>
+          <select id="filterConfidence">
+            <option value="All">All Confidence</option>
+            <option value="HIGH">HIGH</option>
+            <option value="MEDIUM">MEDIUM</option>
+            <option value="LOW">LOW</option>
+          </select>
+          <button id="refreshLeadsBtn" class="btn btn-secondary">Refresh</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Lead ID</th>
+              <th>Company</th>
+              <th>Location</th>
+              <th>Category</th>
+              <th>Decision Maker</th>
+              <th>Score</th>
+              <th>Priority</th>
+              <th>Confidence</th>
+              <th>Researched</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="leadsTableBody">
+            <tr><td colspan="10" class="empty-cell">No leads researched yet. Configure your Gemini API key and run Command 1 or Command 2.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lead Detail Drawer / Modal -->
+  <div id="leadModal" class="modal hidden">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <div>
+          <span id="detailLeadId" class="badge"></span>
+          <h3 id="detailCompanyName">Company Name</h3>
+        </div>
+        <button id="closeLeadModalBtn" class="btn btn-secondary">Close</button>
+      </div>
+      <div id="leadDetailBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Agent Configuration &amp; Gemini API Key</h3>
+        <button id="closeSettingsBtn" class="btn btn-secondary">Close</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-stack">
+          <label>
+            Gemini API Key
+            <input id="settingsApiKey" type="password" placeholder="AIza..." />
+          </label>
+          <label>
+            Gemini Model Preset
+            <select id="settingsModelSelect">
+              <optgroup label="Gemini 3.x (Latest Agent &amp; Reasoning Models)">
+                <option value="gemini-3.8-flash">Gemini 3.8 Flash — Fast AI agents and complex tasks (gemini-3.8-flash)</option>
+                <option value="gemini-3.7-flash">Gemini 3.7 Flash — General-purpose AI (gemini-3.7-flash)</option>
+                <option value="gemini-3.6-flash">Gemini 3.6 Flash — Fast responses (gemini-3.6-flash)</option>
+                <option value="gemini-3.5-flash">Gemini 3.5 Flash — General-purpose AI (gemini-3.5-flash)</option>
+                <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite — Lightweight, high-volume tasks (gemini-3.5-flash-lite)</option>
+                <option value="gemini-3.1-pro">Gemini 3.1 Pro — Advanced coding and reasoning (gemini-3.1-pro)</option>
+                <option value="gemini-3.1-pro-preview">Gemini 3.1 Pro Preview — Deep reasoning preview (gemini-3.1-pro-preview)</option>
+                <option value="gemini-3.1-flash-lite-preview">Gemini 3.1 Flash-Lite — Cost-efficient AI tasks (gemini-3.1-flash-lite-preview)</option>
+                <option value="gemini-3-flash">Gemini 3 Flash — Fast general-purpose AI (gemini-3-flash)</option>
+                <option value="gemini-3-pro">Gemini 3 Pro — Complex reasoning (gemini-3-pro)</option>
+                <option value="gemini-3-pro-preview">Gemini 3 Pro Preview — Preview reasoning (gemini-3-pro-preview)</option>
+              </optgroup>
+              <optgroup label="Gemini 4 Series">
+                <option value="gemini-4-hydrogen">Gemini 4 Hydrogen — High-reasoning frontier model (gemini-4-hydrogen)</option>
+                <option value="gemini-4-carbon">Gemini 4 Carbon — Frontier model (gemini-4-carbon)</option>
+                <option value="gemini-4-neon">Gemini 4 Neon — Frontier model (gemini-4-neon)</option>
+                <option value="gemini-4-argon">Gemini 4 Argon — Frontier model (gemini-4-argon)</option>
+              </optgroup>
+              <optgroup label="Gemini 2.5 &amp; Aliases">
+                <option value="gemini-2.5-flash">Gemini 2.5 Flash — Stable fast default (gemini-2.5-flash)</option>
+                <option value="gemini-2.5-pro">Gemini 2.5 Pro — Stable deep reasoning (gemini-2.5-pro)</option>
+                <option value="gemini-2.5-flash-lite">Gemini 2.5 Flash-Lite — Lightweight tasks (gemini-2.5-flash-lite)</option>
+                <option value="gemini-flash-latest">Gemini Flash Latest — Auto-updated alias (gemini-flash-latest)</option>
+              </optgroup>
+              <option value="__custom__">Custom Model ID (enter manually below)...</option>
+            </select>
+          </label>
+          <label>
+            Selected / Custom Gemini Model ID
+            <div style="display:flex; gap:0.5rem; align-items:center;">
+              <input id="settingsModel" type="text" value="gemini-3.5-flash-lite" style="flex:1;" placeholder="e.g. gemini-3.5-flash-lite" />
+              <button id="fetchModelsBtn" type="button" class="btn btn-secondary">Load Live Models</button>
+            </div>
+          </label>
+          <label>
+            Web Search Mode
+            <select id="settingsSearchMode">
+              <option value="Auto">Auto (Google Search Grounding + Free-Tier Web Search Fallback)</option>
+              <option value="FreeTierWebSearch">Free-Tier Web Search + Official Website Verification (Recommended for Free API keys)</option>
+              <option value="GeminiGoogleSearch">Gemini Google Search Grounding Only (Requires paid/grounding quota)</option>
+            </select>
+          </label>
+          <hr />
+          <h4>Optional Verified RAP Technologies Details</h4>
+          <p class="muted small">Leave blank if you don't want them included. The agent never invents missing capabilities or certifications.</p>
+          <label>
+            Verified Software Expertise (optional)
+            <input id="rapSoftware" type="text" placeholder="Only enter verified tools, e.g. Tekla Structures, SDS2, AutoCAD" />
+          </label>
+          <label>
+            Verified Certifications / Standards (optional)
+            <input id="rapCerts" type="text" placeholder="Only enter verified standards/certifications" />
+          </label>
+          <label>
+            Additional Verified Notes (optional)
+            <textarea id="rapNotes" rows="2" placeholder="Optional verified company context"></textarea>
+          </label>
+        </div>
+        <div id="settingsFeedback" class="feedback hidden"></div>
+        <div class="panel-actions">
+          <button id="testKeyBtn" class="btn btn-secondary">Test Connection</button>
+          <button id="saveSettingsBtn" class="btn btn-primary">Save Settings</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Login Gate Modal (shown only when RAP_ADMIN_PASSWORD is set on server) -->
+  <div id="authModal" class="modal hidden" style="background: rgba(2, 6, 23, 0.94); z-index: 90;">
+    <div class="modal-card" style="width: min(420px, 94vw);">
+      <div class="modal-header">
+        <div>
+          <span class="badge">RAP TECHNOLOGIES</span>
+          <h3>Agent Access Login</h3>
+        </div>
+      </div>
+      <div class="modal-body">
+        <p class="muted small">Enter your workspace access password (`RAP_ADMIN_PASSWORD`) to unlock the AI Lead Research Agent.</p>
+        <div class="form-stack">
+          <label>
+            Access Password
+            <input id="loginPassword" type="password" placeholder="Enter password" />
+          </label>
+        </div>
+        <div id="loginFeedback" class="feedback hidden"></div>
+        <div class="panel-actions">
+          <button id="loginBtn" class="btn btn-primary" style="width:100%;">Unlock Agent Dashboard</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

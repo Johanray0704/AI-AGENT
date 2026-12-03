@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: rap-lead-research-agent
+    runtime: docker
+    plan: starter
+    autoDeploy: true
+    healthCheckPath: /api/health
+    disk:
+      name: rap-agent-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: RAP_DATA_DIR
+        value: /data
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: RAP_SEARCH_MODE
+        value: Auto
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: RAP_ADMIN_PASSWORD
+        generateValue: true
+      - key: RAP_SESSION_SECRET
+        generateValue: true
